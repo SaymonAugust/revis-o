@@ -1,0 +1,86 @@
+import java.util.Scanner;
+
+public class ProcessadorRisco {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+
+        // 1️⃣ Criação do vetor de notas de risco
+        int[] notasRisco = new int[15];
+
+        System.out.println("=== Sistema de Análise de Risco do Setor ===");
+        System.out.println("Digite as notas de risco (valores entre 0 e 100):\n");
+
+        // 2️⃣ Preenchendo o vetor com valores digitados pelo usuário
+        for (int i = 0; i < notasRisco.length; i++) {
+            int nota;
+
+            // Laço para garantir que o valor esteja entre 0 e 100
+            do {
+                System.out.print("Nota do analista " + (i + 1) + ": ");
+                nota = entrada.nextInt();
+
+                if (nota < 0 || nota > 100) {
+                    System.out.println("⚠ Valor inválido! Digite um número entre 0 e 100.");
+                }
+            } while (nota < 0 || nota > 100);
+
+            notasRisco[i] = nota;
+        }
+
+        // 3️⃣ Cálculo da média ponderada (usando for com índice)
+        int somaPonderada = 0;
+        int somaPesos = 0;
+
+        for (int i = 0; i < notasRisco.length; i++) {
+            int peso;
+
+            // Analistas 0 a 4 → Sêniores (peso 3)
+            // Analistas 5 a 14 → Juniores (peso 1)
+            if (i <= 4) {
+                peso = 3;
+            } else {
+                peso = 1;
+            }
+
+            somaPonderada += notasRisco[i] * peso;
+            somaPesos += peso;
+        }
+
+        double mediaPonderada = (double) somaPonderada / somaPesos;
+
+        // 4️⃣ Contagem com for-each e if
+        int otimistas = 0;
+        int alarmantes = 0;
+
+        for (int nota : notasRisco) {
+            if (nota <= 20) {
+                otimistas++;
+            } else if (nota >= 90) {
+                alarmantes++;
+            }
+        }
+
+        // 5️⃣ Exibição dos resultados
+        System.out.println("\n===== Relatório de Risco =====");
+        System.out.print("Notas digitadas: ");
+        for (int nota : notasRisco) {
+            System.out.print(nota + " ");
+        }
+
+        System.out.println("\n\nMédia ponderada do risco: " + String.format("%.2f", mediaPonderada));
+        System.out.println("Analistas otimistas (nota ≤ 20): " + otimistas);
+        System.out.println("Analistas alarmantes (nota ≥ 90): " + alarmantes);
+
+        // 6️⃣ Parecer final
+        System.out.println("\n--- Parecer Final ---");
+        if (mediaPonderada > 70) {
+            System.out.println("Alto Risco ⚠️: Venda ou reajuste de portfólio recomendado.");
+        } else if (mediaPonderada >= 40 && mediaPonderada <= 70) {
+            System.out.println("Risco Moderado 🟡: Acompanhar de perto, mas manter os ativos.");
+        } else {
+            System.out.println("Baixo Risco ✅: Excelente momento para capitalização.");
+        }
+
+        entrada.close();
+    }
+}
